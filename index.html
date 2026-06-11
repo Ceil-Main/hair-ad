@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>學生男士燙染專屬優惠</title>
+    <title>學生男士燙染專屬優惠 - 立即預約</title>
     <style>
         /* 基礎重置與背景設定 */
         body {
@@ -14,15 +14,17 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh; /* 確保內容居中，防止頁面滾動時按鈕位置變得很奇怪 */
         }
 
-        /* 主容器：限制最大寬度，確保在電腦螢幕上也不會變形，維持手機版單頁體驗 */
+        /* 主容器：限制最大寬度，確保在電腦螢幕上也不會變形，維持單頁體驗 */
         .container {
-            max-width: 600px; 
+            max-width: 600px;
             width: 100%;
-            position: relative;
+            position: relative; /* 關鍵：使內部絕對定位元素相對於它定位 */
             background-color: #000;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            overflow: hidden; /* 防止按鈕溢出容器 */
         }
 
         /* 海報圖片設定 */
@@ -32,67 +34,54 @@
             height: auto;
         }
 
-        /* 按鈕外層容器：手機版固定於底部，電腦版跟隨在圖片下方 */
+        /* 按鈕容器：精確定位在圖片上 */
         .cta-container {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(18, 18, 18, 0.95);
-            backdrop-filter: blur(5px);
-            padding: 15px 0;
+            position: absolute;
+            top: 40%; /* 定位在價格上方，一進入就能看到的核心區域 */
+            left: 50%;
+            transform: translate(-50%, -50%); /* 精確居中 */
             text-align: center;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.6);
-            z-index: 100;
+            width: 100%; /* 確保按鈕內容居中 */
+            pointer-events: none; /* 防止容器本身遮擋點擊，讓點擊穿透到按鈕 */
+            z-index: 10; /* 確保在圖片上方 */
         }
 
-        /* 預約按鈕主體設計 */
+        /* 預約按鈕主體設計：更加明顯和突出 */
         .book-btn {
+            pointer-events: auto; /* 恢復按鈕的點擊事件 */
             display: inline-block;
-            background: linear-gradient(135deg, #d7b56d, #a6843c); /* 呼應海報的金色質感 */
-            color: #121212;
+            background: linear-gradient(135deg, #f0c360, #d4a64d); /* 更亮、更醒目的金色漸層 */
+            color: #fff; /* 文字改為白色，在金色上更清晰 */
             text-decoration: none;
-            font-size: 22px;
-            font-weight: 800;
-            padding: 16px 45px;
-            border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(215, 181, 109, 0.4);
+            font-size: 28px; /* 增加字體大小，更加明顯 */
+            font-weight: 900; /* 加粗 */
+            padding: 20px 60px; /* 增加 padding，使按鈕更寬大 */
+            border-radius: 60px; /* 更圓潤的按鈕 */
+            box-shadow: 0 6px 25px rgba(240, 195, 96, 0.6); /* 增加陰影 */
             transition: all 0.3s ease;
-            letter-spacing: 2px;
-            animation: pulse 2s infinite; /* 加入吸引目光的呼吸燈動畫 */
+            letter-spacing: 3px; /* 增加字間距 */
+            animation: pulse 2s infinite; /* 保留吸引目光的呼吸燈動畫 */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* 增加文字陰影，提高清晰度 */
         }
 
         /* 按鈕懸停效果 (針對有滑鼠的裝置) */
         .book-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(215, 181, 109, 0.7);
-            background: linear-gradient(135deg, #e4c582, #b8954d);
+            transform: scale(1.08); /* 懸停時放大更多 */
+            box-shadow: 0 8px 30px rgba(240, 195, 96, 0.8);
+            background: linear-gradient(135deg, #f5d48a, #e2bb6e);
+        }
+
+        /* 按鈕點擊效果 */
+        .book-btn:active {
+            transform: scale(0.98); /* 點擊時縮小 */
+            box-shadow: 0 4px 15px rgba(240, 195, 96, 0.5);
         }
 
         /* 呼吸發光動畫關鍵影格 */
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(215, 181, 109, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(215, 181, 109, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(215, 181, 109, 0); }
-        }
-
-        /* 避免手機版底部固定按鈕遮擋到圖片的留白空間 */
-        .spacer {
-            height: 80px; 
-            background-color: #121212;
-        }
-
-        /* 電腦版/大螢幕 (大於 600px) 的版面微調 */
-        @media (min-width: 601px) {
-            .cta-container {
-                position: relative;
-                background: #121212;
-                padding: 40px 0;
-                box-shadow: none;
-            }
-            .spacer {
-                display: none;
-            }
+            0% { box-shadow: 0 0 0 0 rgba(240, 195, 96, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(240, 195, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(240, 195, 96, 0); }
         }
     </style>
 </head>
@@ -100,9 +89,7 @@
 
     <div class="container">
         <img src="https://hair.vlaor.uk/ad.png" alt="學生男士燙染優惠 - 展現最潮自己" class="poster-img">
-        
-        <div class="spacer"></div>
-        
+
         <div class="cta-container">
             <a href="https://lin.ee/Zhq6ZiI" class="book-btn" target="_blank" rel="noopener noreferrer">立即預約</a>
         </div>
